@@ -79,11 +79,11 @@ in order produces the complete header, which is also available on [Compiler Expl
 together with the `main()` function from this introduction, ready to compile with GCC 16.2.
 
 <div class="dgv-def">For simplicity, our implementation has a deliberately limited scope.
-First, the library does not interpret any units that may appear in the CSV file header, nor does it check whether
-they match the units declared in the aggregate. Rather, numerical values within the file are simply assumed to be expressed
-in the units of their respective quantity types. Second, the parser supports only a simplified subset of the
-CSV format: it splits each line into fields using a delimiter (<code>,</code> by default), but does not handle quoted
-fields or embedded line breaks.
+First, the library does not interpret units that may appear in the CSV header, nor does it verify that
+they match those specified by the corresponding mp-units quantities. Instead, numerical values in the file are
+simply assumed to be expressed in those units. Second, the parser supports only a simplified subset of the
+CSV format: it splits each line into fields using a configurable delimiter (<code>,</code> by default), but does
+not handle quoted fields or embedded line breaks.
 </div>
 
 ## Implementation
