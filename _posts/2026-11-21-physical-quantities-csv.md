@@ -80,10 +80,10 @@ together with the `main()` function from this introduction, ready to compile wit
 
 <div class="dgv-def">For simplicity, our implementation has a deliberately limited scope.
 First, the library does not interpret units that may appear in the CSV header, nor does it verify that
-they match those specified by the corresponding mp-units quantities. Instead, numerical values in the file are
-simply assumed to be expressed in those units. Second, the parser supports only a simplified subset of the
-CSV format: it splits each line into fields using a configurable delimiter (<code>,</code> by default), but does
-not handle quoted fields or embedded line breaks.
+they match those specified by the aggregate. Instead, numerical values in the file are simply assumed to
+be expressed in the units specified by the corresponding data members. Second, the parser supports only a
+simplified subset of the CSV format: it splits each line into fields using a configurable delimiter
+(<code>,</code> by default), but does not handle quoted fields or embedded line breaks.
 </div>
 
 ## Implementation
