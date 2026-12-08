@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-08
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -75,7 +75,7 @@ Furthermore, mp-units is being proposed for standardization in C++29 through pro
 </div>
 
 The rest of the article develops the header-only library in `quantity_csv.hpp`. Concatenating the code blocks
-in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/hqEvGfMTT)
+in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/38sev65a9)
 together with the `main()` function from this introduction, ready to compile with GCC 16.2.
 
 <div class="dgv-def">For simplicity, our implementation has a deliberately limited scope.
