@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -39,8 +39,8 @@ the measured initial speed `v` in miles per hour, and the horizontal range `r` i
 30, 5.50, 88.1</pre>
 </div>
 
-The following simple scheme illustrates how the small library developed in this article can be used to
-deserialize the CSV file into a container of triples of physical quantities:
+The following scheme shows how the small library developed in this article can be used to deserialize
+the CSV file into a container of aggregates, each storing the physical quantities described above:
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-1.html %}
