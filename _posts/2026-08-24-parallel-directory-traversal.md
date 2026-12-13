@@ -77,7 +77,7 @@ and could generate additional tasks at a later stage. The role of the <code>acti
 to distinguish between these two situations.
 <img src="{{ '/assets/images/parallel-directory-traversal/fig-2.webp' | relative_url }}"
      alt="C++26 static reflection"
-     style="display: block; margin: 5px auto 0; max-width: 85%; height: auto;">
+     style="display: block; margin: 5px auto 0; max-width: 65%; height: auto;">
 </div>
 
 The queue interface will be based on an `acquire/complete` protocol, where every task acquired by a worker
