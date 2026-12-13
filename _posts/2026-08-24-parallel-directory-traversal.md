@@ -73,11 +73,11 @@ added or when global completion is detected.
 
 <div class="dgv-note">Notice that an empty <code>tasks_</code> queue does not
 necessarily imply that the computation has finished: a worker thread may still be processing a task
-and could generate additional tasks at a later stage. The role of the <code>active_</code> counter is precisely
-to distinguish between these two situations.
+and could generate additional tasks at a later stage. The following figure illustrates this with an example:
 <img src="{{ '/assets/images/parallel-directory-traversal/fig-2.webp' | relative_url }}"
      alt="C++26 static reflection"
-     style="display: block; margin: 5px auto 0; max-width: 65%; height: auto;">
+     style="display: block; margin: 5px auto 0; max-width: 55%; height: auto;">
+The role of the <code>active_</code> counter is precisely to distinguish between these two situations.
 </div>
 
 The queue interface will be based on an `acquire/complete` protocol, where every task acquired by a worker
