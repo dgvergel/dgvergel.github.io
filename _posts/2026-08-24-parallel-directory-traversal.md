@@ -3,7 +3,7 @@ layout: post
 title: "Parallel Directory Traversal"
 author: Daniel Gómez Vergel
 date: 2026-08-24
-last_modified_at: 2026-09-19
+last_modified_at: 2026-12-13
 categories: [C++26, concurrency, task-generation]
 permalink: /2026/08/24/parallel-directory-traversal/
 excerpt: >
@@ -17,7 +17,7 @@ excerpt: >
 
 <img src="{{ '/assets/images/parallel-directory-traversal/fig-1.webp' | relative_url }}"
   alt="Directory tree"
-  style="float: right; width: 290px; height: auto; margin: 0 0 1rem 2rem;">
+  style="float: right; width: 270px; height: auto; margin: 0 0 1rem 2rem;">
 This article presents a complete concurrent programming example in C++, using it as a case study to
 explore dynamic task generation and work-completion detection, while also showing how partial results
 can be safely aggregated.
