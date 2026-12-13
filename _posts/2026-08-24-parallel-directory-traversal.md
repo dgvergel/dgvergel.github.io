@@ -17,7 +17,7 @@ excerpt: >
 
 <img src="{{ '/assets/images/parallel-directory-traversal/fig-1.webp' | relative_url }}"
   alt="Directory tree"
-  style="float: right; width: 270px; height: auto; margin: 0 0 1rem 2rem;">
+  style="float: right; width: 290px; height: auto; margin: 0 0 1rem 2rem;">
 This article presents a complete concurrent programming example in C++, using it as a case study to
 explore dynamic task generation and work-completion detection, while also showing how partial results
 can be safely aggregated.
