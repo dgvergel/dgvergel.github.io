@@ -184,8 +184,8 @@ to inspect the reflected members of the aggregate `T` in declaration order. For 
 requiring its type to satisfy `parsable_quantity`. If a member does not satisfy this requirement, the diagnostic reports
 its identifier and type, along with the enclosing aggregate type. This provides more precise diagnostics than a failed
 constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. Since each member is
-checked independently, all invalid members can be diagnosed in a single compilation. If all members are valid, the `static_assert`s
-have no effect and their messages are unevaluated operands.
+checked independently, multiple invalid members can be diagnosed within a single instantiation of the function template.
+If all members are valid, the `static_assert`s have no effect and their messages are unevaluated operands.
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
