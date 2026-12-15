@@ -13,8 +13,8 @@
 &nbsp; &nbsp; &nbsp;    parsable_quantity&lt;<span style="color: #569cd6;">typename</span>[: type :]&gt;
 &nbsp; &nbsp; &nbsp;    std::string_view{std::define_static_string(
 &nbsp; &nbsp; &nbsp;       std::string{<span style="color: #ce9178;">"qcsv: data member '"</span>}
-&nbsp; &nbsp; &nbsp;       + std::meta::identifier_of(bad)
-&nbsp; &nbsp; &nbsp;       + <span style="color: #ce9178;">"' of type "</span> + std::meta::display_string_of(std::meta::type_of(bad))
+&nbsp; &nbsp; &nbsp;       + std::meta::identifier_of(dm)
+&nbsp; &nbsp; &nbsp;       + <span style="color: #ce9178;">"' of type "</span> + std::meta::display_string_of(type)
 &nbsp; &nbsp; &nbsp;       + <span style="color: #ce9178;">" in "</span> + std::meta::display_string_of(^^T)
 &nbsp; &nbsp; &nbsp;       + <span style="color: #ce9178;">" is not a parsable mp_units::quantity"</span>
 &nbsp; &nbsp; &nbsp;    )}
