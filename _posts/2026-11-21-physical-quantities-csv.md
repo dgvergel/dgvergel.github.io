@@ -179,13 +179,13 @@ This validation is organized into two components:
 * `parsable_quantity` is a concept that requires the type of a member to satisfy `mp_units::Quantity`, to
 be non-const, and to have a representation type `rep` satisfying `parsable_value`.
 
-* `assert_valid_members` uses a C++26 `template for` expansion statement[^7] to inspect the reflected members
-of the aggregate `T` in declaration order. For each member, it applies a `static_assert` requiring its type to satisfy
-`parsable_quantity`. If a member does not satisfy this requirement, the diagnostic reports its identifier and type,
-along with the enclosing aggregate type. This provides more precise diagnostics than a failed constraint on the whole
-aggregate, which would only report that `T` does not satisfy the requirement. Since each member is checked independently,
-all invalid members can be diagnosed in a single compilation. If all members are valid, the `static_assert`s have no effect
-and their messages are unevaluated operands.
+* `assert_valid_members` is a `consteval` function template that uses a C++26 `template for` expansion statement[^7]
+to inspect the reflected members of the aggregate `T` in declaration order. For each member, it applies a `static_assert`
+requiring its type to satisfy `parsable_quantity`. If a member does not satisfy this requirement, the diagnostic reports
+its identifier and type, along with the enclosing aggregate type. This provides more precise diagnostics than a failed
+constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. Since each member is
+checked independently, all invalid members can be diagnosed in a single compilation. If all members are valid, the `static_assert`s
+have no effect and their messages are unevaluated operands.
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
