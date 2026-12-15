@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-15
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -75,7 +75,7 @@ Furthermore, mp-units is being proposed for standardization in C++29 through pro
 </div>
 
 The rest of the article develops the header-only library in `quantity_csv.hpp`. Concatenating the code blocks
-in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/38sev65a9)
+in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/fdvvan5E9)
 together with the `main()` function from this introduction, ready to compile with GCC 16.2.
 
 <div class="dgv-def">For simplicity, our implementation has a deliberately limited scope.
@@ -174,21 +174,18 @@ those entities are permitted.
 </div>
 
 Having established the aggregate's structural requirements, we now validate its individual data members.
-This validation is organized into three components:
+This validation is organized into two components:
 
 * `parsable_quantity` is a concept that requires the type of a member to satisfy `mp_units::Quantity`, to
 be non-const, and to have a representation type `rep` satisfying `parsable_value`.
 
-* `first_invalid_member` uses a C++26 `template for` expansion statement[^7] to inspect
-the reflected members of the aggregate in declaration order. It returns the first member whose type does not
-satisfy `parsable_quantity`, or an empty `std::meta::info`[^8] if all members are valid.
-
-* `assert_valid_members` uses `first_invalid_member` to emit a compile-time diagnostic if the aggregate `T` has a data
-member whose type does not satisfy `parsable_quantity`. In that case, the `static_assert` message reports the member's
-identifier and type, along with the enclosing aggregate type. Unlike the diagnostic of a failed constraint
-on the whole aggregate, which would only report that `T` does not satisfy the requirement, this message points
-directly at the offending member. If all members are valid, the `static_assert` has no effect and its
-message is an unevaluated operand.
+* `assert_valid_members` uses a C++26 `template for` expansion statement[^7] to inspect the reflected members
+of the aggregate `T` in declaration order. For each member, it applies a `static_assert` requiring its type to satisfy
+`parsable_quantity`. If a member does not satisfy this requirement, the diagnostic reports its identifier and type,
+along with the enclosing aggregate type. This provides more precise diagnostics than a failed constraint on the whole
+aggregate, which would only report that `T` does not satisfy the requirement. Since each member is checked independently,
+all invalid members can be diagnosed in a single compilation. If all members are valid, the `static_assert`s have no effect
+and their messages are unevaluated operands.
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
