@@ -3,7 +3,7 @@
 &nbsp; &nbsp;<span style="color: #569cd6;">bool</span> has_header = <span style="color: #569cd6;">true</span>;
 };
 
-<span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">detail::plain_aggregate</span> T&gt;
+<span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">plain_aggregate</span> T&gt;
 <span style="color: #c586c0;">[[nodiscard]]</span>
 <span style="color: #569cd6;">auto</span> load_quantities(
 &nbsp; &nbsp;std::istream<span style="color: #569cd6;">&amp;</span> is,
@@ -35,7 +35,7 @@
 &nbsp; &nbsp;<span style="color: #569cd6;">return</span> res;
 }
 
-<span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">detail::plain_aggregate</span> T&gt;
+<span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">plain_aggregate</span> T&gt;
 <span style="color: #c586c0;">[[nodiscard]]</span>
 <span style="color: #569cd6;">auto</span> load_quantities(
 &nbsp; &nbsp;std::filesystem::path <span style="color: #569cd6;">const</span>&amp; path,
