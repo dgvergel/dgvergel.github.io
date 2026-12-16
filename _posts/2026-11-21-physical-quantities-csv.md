@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-16
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -181,8 +181,8 @@ be non-const, and to have a representation type `rep` satisfying `parsable_value
 
 * `assert_valid_members` is a `consteval` function template that uses a C++26 `template for` expansion statement[^7]
 to inspect the reflected members of the aggregate `T` in declaration order. For each member, it applies a `static_assert`
-requiring its type to satisfy `parsable_quantity`. If a member does not satisfy this requirement, the diagnostic reports
-its identifier and type, along with the enclosing aggregate type. This provides more precise diagnostics than a failed
+requiring its type to satisfy `parsable_quantity`; if the requirement is not met, the diagnostic reports the member's
+identifier and type, along with the enclosing aggregate type. This provides more precise diagnostics than a failed
 constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. Since each member is
 checked independently, multiple invalid members can be diagnosed within a single instantiation of the function template.
 If all members are valid, the `static_assert`s have no effect and their messages are unevaluated operands.
