@@ -1,8 +1,7 @@
 <span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">typename</span> T, <span style="color: #569cd6;">size_t</span> N, <span style="color: #569cd6;">typename</span> Comp = ranges::less, <span style="color: #569cd6;">typename</span> Proj = identity&gt;
 &nbsp; &nbsp;<span style="color: #569cd6;">requires</span> sortable&lt;<span style="color: #569cd6;">typename</span> array&lt;T, N&gt;::iterator, Comp, Proj&gt;
 <span style="color: #569cd6;">consteval auto</span> make_sorted_array(array&lt;T, N&gt;<span style="color: #569cd6;">&amp;&amp;</span> data, Comp comp = {}, Proj proj = {})
-&nbsp; &nbsp;{
-&nbsp; &nbsp; &nbsp; insertion_sort(data, move(comp), move(proj));
-&nbsp; &nbsp; &nbsp; <span style="color: #569cd6;">return</span> data;
-&nbsp; &nbsp;}
-};
+{
+&nbsp; &nbsp;insertion_sort(data, move(comp), move(proj));
+&nbsp; &nbsp;<span style="color: #569cd6;">return</span> data;
+}
