@@ -321,7 +321,7 @@ illustrates how the sorted elements appear directly as precomputed constants und
         .long   -3
 </div>
 
-<div class="dgv-note">Remarkably, none of the machinery used to sort the array appears in the generated run-time code:
+<div class="dgv-note">As a result, none of the machinery used to sort the array appears in the generated run-time code:
 the executable contains only the already sorted data and the instructions required to print it.
 </div>
 
