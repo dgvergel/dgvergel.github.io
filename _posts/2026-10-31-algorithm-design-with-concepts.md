@@ -3,7 +3,7 @@ layout: post
 title: "Algorithm Design with Concepts, Ranges, and Projections"
 author: Daniel Gómez Vergel
 date: 2026-10-31
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-17
 categories: [C++, algorithms, concepts, projections, ranges]
 permalink: /2026/10/31/algorithm-design-with-concepts/
 excerpt: >
@@ -198,6 +198,9 @@ permutation of `[j, std::ranges::next(i))`.
 <div class="dgv-note">It is worth noting, in particular, how every operation performed within the function
 body conforms exactly to the constraints imposed on its arguments. Also note that the comparator and projection
 objects are passed by value, consistently with the interfaces of the standard Ranges algorithms.
+<hr>
+For pedagogical purposes, this implementation prioritizes simplicity and the reuse of standard algorithms over
+performance tuning. Both the worst-case and average-case time complexities are O(n<sup>2</sup>) for every iterator category.
 </div>
 
 We will also provide an overload of the algorithm that operates directly on a range, rather than on
