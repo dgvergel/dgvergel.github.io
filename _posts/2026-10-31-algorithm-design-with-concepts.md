@@ -32,9 +32,9 @@ A <b>range</b> designates a sequence of elements, potentially unbounded, over wh
 iteration. It is specified by an iterator and a sentinel denoting the beginning and end of the computation, respectively.
 The sentinel need not have the same type as the iterator.
 <hr>
-A <b>projection</b> is a transformation applied by an algorithm to an element before its value is inspected. It may, for
-example, be a function object or a pointer to a data member. A projection makes it possible, for instance, to sort
-objects according to the ordering of one of their data members.
+A <b>projection</b> is a transformation applied by an algorithm to an element before its value is inspected. This transformation
+does not necessarily modify the element itself. It may, for example, be a function object or a pointer to a data member. A
+projection makes it possible, for instance, to sort objects according to the ordering of one of their data members.
 </div>
 
 ## Insertion sort
