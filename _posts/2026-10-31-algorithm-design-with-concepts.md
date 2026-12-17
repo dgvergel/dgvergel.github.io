@@ -37,6 +37,8 @@ need not modify the original element. It may, for example, be a function object 
 make it possible, for instance, to sort objects according to the ordering of one of their data members.
 </div>
 
+The code featured in this article is available on [Compiler Explorer](https://godbolt.org/z/PP3jr351s).
+
 ## Insertion sort
 
 Let `R = [first, last)` be a half-open range to be sorted, where `first` is an iterator of type `I` and
@@ -277,9 +279,9 @@ We will conclude this article by putting C++’s compile-time computation capabi
 The reader will no doubt have noticed that the `insertion_sort` overloads have been declared `constexpr`.
 This allows them to be evaluated at compile time whenever the invocation is a constant expression.[^12]
 
-As an example, let us define the following `Sorted_array<T, N, Comp, Proj>` class template, which publicly
-inherits from `std::array<T, N>`. Given an array rvalue, a comparator, and a projection, the class constructor
-will store and sort the data by calling `insertion_sort`:
+As an example, let us define the following `make_sorted_array` consteval function template. Given an array rvalue,
+a comparator, and a projection, the function sorts the entries in place by calling `insertion_sort` and returns
+the resulting sorted array:
 
 <div class="dgv-cb">
 {% include algorithm-design-with-concepts/cb-11.html %}
@@ -292,7 +294,7 @@ Let us consider the following simple program:
 </div>
 
 The generated x86-64 assembly (compiled with GCC 16.2 using -O3 and -DNDEBUG) shows that the sorting of the array `entries` has been
-completed at compile time; its elements already appear in descending order, and no run-time sorting code is generated:[^13]
+completed at compile time; its elements already appear in descending order, and no run-time sorting code is generated:
 
 <div class="dgv-terminal-out">.LC0:
         .string "%d\n"
@@ -323,7 +325,7 @@ the executable contains only the already sorted data and the instructions requir
 </div>
 
 Interestingly, the Clang 23.1.0 compiler is able to unroll the `for` loop used for printing and produce
-a sequence of calls to `printf`.[^14] Such a transformation may improve execution speed in some circumstances,
+a sequence of calls to `printf`.[^13] Such a transformation may improve execution speed in some circumstances,
 at the cost of increasing the size of the generated code:
 
 <div class="dgv-terminal-out">main:
@@ -373,5 +375,4 @@ Note: This post is a translated and expanded version of an earlier article that 
 [^10]: Stack Overflow - [How to implement classic sorting algorithms in modern C++?](https://stackoverflow.com/questions/24650626/how-to-implement-classic-sorting-algorithms-in-modern-c). See TemplateRex’s answer.
 [^11]: foonathan::​blog() - [C++20’s Iterator Sentinels](https://foonathan.net/2020/03/iterator-sentinel/)
 [^12]: cppreference.com - [Constant expression](https://cppreference.com/cpp/language/constant_expression)
-[^13]: Compiler Explorer - [Article's code (compiled with GCC)](https://godbolt.org/z/c936T1d1G)
-[^14]: Eric Niebler - [Quicksort of an array of ints at compile-time using C++17 constexpr](https://godbolt.org/z/wtsYKF)
+[^13]: Eric Niebler - [Quicksort of an array of ints at compile-time using C++17 constexpr](https://godbolt.org/z/wtsYKF)
