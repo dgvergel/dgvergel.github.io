@@ -157,8 +157,8 @@ the bidirectional iterators of `std::list`, and the contiguous iterators of cont
 </div>
 
 Next, we will implement the body of `insertion_sort` as a composition of well-known standard
-algorithms.[^7]<sup>,</sup>[^8]<sup>,</sup>[^9]<sup>,</sup>[^10] This provides a direct and concise formulation
-that supports forward ranges:
+algorithms.[^7]<sup>,</sup>[^8]<sup>,</sup>[^9]<sup>,</sup>[^10] This provides a concise, stable
+implementation that preserves the relative order of equivalent elements and supports forward ranges:
 
 <div class="dgv-cb">
 {% include algorithm-design-with-concepts/cb-4.html %}
