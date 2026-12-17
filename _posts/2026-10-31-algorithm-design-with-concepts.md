@@ -3,7 +3,7 @@ layout: post
 title: "Algorithm Design with Concepts, Ranges, and Projections"
 author: Daniel Gómez Vergel
 date: 2026-10-31
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 categories: [C++, algorithms, concepts, projections, ranges]
 permalink: /2026/10/31/algorithm-design-with-concepts/
 excerpt: >
@@ -293,8 +293,9 @@ Let us consider the following simple program:
 {% include algorithm-design-with-concepts/cb-12.html %}
 </div>
 
-The generated x86-64 assembly (compiled with GCC 16.2 using -O3 and -DNDEBUG) shows that the sorting of the array `entries` has been
-completed at compile time; its elements already appear in descending order, and no run-time sorting code is generated:
+Because `make_sorted_array` is declared `consteval`, its call is evaluated strictly at compile time,
+and no run-time sorting code is emitted. The generated x86-64 assembly (compiled with GCC 16.2 using -O3 and -DNDEBUG)
+illustrates how the sorted elements appear directly as precomputed constants under the `"entries"` label:
 
 <div class="dgv-terminal-out">.LC0:
         .string "%d\n"
