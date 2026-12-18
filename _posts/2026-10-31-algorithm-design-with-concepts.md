@@ -293,7 +293,7 @@ Let us consider the following simple program:
 {% include algorithm-design-with-concepts/cb-12.html %}
 </div>
 
-Because `make_sorted_array` is declared `consteval`, its call is evaluated strictly at compile time.
+Since `make_sorted_array` is declared `consteval`, its call is evaluated strictly at compile time.
 The generated x86-64 assembly (compiled with GCC 16.2 using -O3 and -DNDEBUG) illustrates how the sorted
 elements appear directly as precomputed constants under the `"entries"` label:
 
