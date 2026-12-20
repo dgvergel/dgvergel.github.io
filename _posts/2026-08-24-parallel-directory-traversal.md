@@ -3,7 +3,7 @@ layout: post
 title: "Parallel Directory Traversal"
 author: Daniel Gómez Vergel
 date: 2026-08-24
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-20
 categories: [C++26, concurrency, task-generation]
 permalink: /2026/08/24/parallel-directory-traversal/
 excerpt: >
@@ -73,12 +73,8 @@ added or when global completion is detected.
 
 <div class="dgv-note">Notice that an empty <code>tasks_</code> queue does not
 necessarily imply that the computation has finished: a worker thread may still be processing a task
-and could generate additional tasks at a later stage. The following figure illustrates this with an
-example:
-<img src="{{ '/assets/images/parallel-directory-traversal/fig-2.webp' | relative_url }}"
-     alt="C++26 static reflection"
-     style="display: block; margin: 5px auto 8px; max-width: 60%; height: auto;">
-The role of the <code>active_</code> counter is precisely to distinguish between these two situations.
+and could generate additional tasks at a later stage. The role of the <code>active_</code> counter is
+precisely to distinguish between these two situations.
 </div>
 
 The queue interface will be based on an `acquire/complete` protocol, where every task acquired by a worker
