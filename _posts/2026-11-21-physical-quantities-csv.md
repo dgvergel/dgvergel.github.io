@@ -224,15 +224,16 @@ physical quantity types separately through a template parameter pack. Keeping th
 named members of a single aggregate is particularly convenient: the type provides both the
 structure of a CSV row and meaningful names for the physical quantities it contains.
 <hr>
-Regarding <code>invalid_members_message</code>, consider the introductory example: if the types of <code>shot_data::v</code>
-and <code>shot_data::r</code> were changed from <code>speed_type</code> and <code>range_type</code>, respectively,
-to <code>double</code>, compilation would fail with a single diagnostic that names the enclosing aggregate and lists
-every offending data member with its identifier and type:
+Regarding <code>invalid_members_message</code>, consider the introductory example: if the type of
+<code>shot_data::v</code> were changed from <code>speed_type</code> to <code>double</code>,
+and that of <code>shot_data::r</code> from <code>range_type</code> to <code>int</code>, compilation
+would fail with a single diagnostic that names the enclosing aggregate and lists every offending data
+member with its identifier and type:
   
 <pre style="background-color: #FDFFFD; margin-top: 1em;">static assertion failed: qcsv: in type 'shot_data', the following data members
 are not parsable mp_units quantities:
   * data member 'v' of type double
-  * data member 'r' of type double</pre>
+  * data member 'r' of type int</pre>
 </div>
 
 To make structured errors easier to present to users, we provide a set of `describe`
