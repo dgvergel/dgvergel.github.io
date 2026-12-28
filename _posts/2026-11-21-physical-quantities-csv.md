@@ -189,7 +189,8 @@ constraint on the whole aggregate, which would only report that `T` does not sat
 * `invalid_members_message` is a variable template that holds, for each aggregate type `T`, the diagnostic message
 produced by `diagnose_members<T>`, promoted to static storage with `std::define_static_string` and exposed as a
 `std::string_view`. Since the message is empty when all members of `T` are parsable quantities, `invalid_members_message<T>.empty()`
-can be used as the condition of an `if constexpr`, while the message itself can be passed as the text of a `static_assert`.
+can be used as the condition of an `if constexpr`, while the message itself can be passed as the text reported
+by a `static_assert`.
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
