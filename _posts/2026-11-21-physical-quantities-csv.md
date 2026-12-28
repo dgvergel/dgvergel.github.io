@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-28
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -224,7 +224,7 @@ physical quantity types separately through a template parameter pack. Keeping th
 named members of a single aggregate is particularly convenient: the type provides both the
 structure of a CSV row and meaningful names for the physical quantities it contains.
 <hr>
-Regarding `invalid_members_message`, consider the introductory example: if the types of <code>shot_data::v</code>
+Regarding <code>invalid_members_message</code>, consider the introductory example: if the types of <code>shot_data::v</code>
 and <code>shot_data::r</code> were changed from <code>speed_type</code> and <code>range_type</code>, respectively,
 to <code>double</code>, compilation would fail with a single diagnostic that names the enclosing aggregate and lists
 every offending data member with its identifier and type:
