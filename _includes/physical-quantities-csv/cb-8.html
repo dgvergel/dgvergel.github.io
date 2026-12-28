@@ -8,7 +8,7 @@
 
 <span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">plain_aggregate</span> T&gt;
 <span style="color: #c586c0;">[[nodiscard]]</span>
-<span style="color: #569cd6;">consteval</span> <span style="color: #569cd6;">auto</span> assert_valid_members() -&gt; std::string
+<span style="color: #569cd6;">consteval</span> <span style="color: #569cd6;">auto</span> diagnose_members() -&gt; std::string
 {
 &nbsp; &nbsp;<span style="color: #569cd6;">auto</span> str = std::string{};
 &nbsp; &nbsp;<span style="color: #569cd6;">template for</span> (<span style="color: #569cd6;">constexpr</span> std::meta::info dm : data_members&lt;T&gt;) {
@@ -29,5 +29,5 @@
 
 <span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">plain_aggregate</span> T&gt;
 <span style="color: #569cd6;">inline</span> <span style="color: #569cd6;">constexpr</span> <span style="color: #569cd6;">auto</span> invalid_members_message = std::string_view{
-&nbsp; &nbsp;std::define_static_string(assert_valid_members&lt;T&gt;())
+&nbsp; &nbsp;std::define_static_string(diagnose_members&lt;T&gt;())
 };
