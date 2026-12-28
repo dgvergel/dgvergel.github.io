@@ -206,7 +206,7 @@ Having defined the compile-time requirements, we can now implement the `parse_ro
 parses an individual CSV row into an aggregate `T`. The function first checks whether `invalid_members_message<T>`
 is empty in an `if constexpr`. If it is not, a `static_assert` reports the message as a single diagnostic, and the
 parsing code is not instantiated. Otherwise, the function splits the input row using the specified delimiter and populates
-an instance of `T`, one data member at a time in declaration order, using a C++26 template for expansion statement. For each
+an instance of `T`, one data member at a time in declaration order, using a C++26 `template for` expansion statement. For each
 reflected data member, `template for` expands its body at compile time, generating the runtime code that parses the
 corresponding CSV field into that member:
 
