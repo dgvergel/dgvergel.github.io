@@ -75,7 +75,7 @@ Furthermore, mp-units is being proposed for standardization in C++29 through pro
 </div>
 
 The rest of the article develops the header-only library in `quantity_csv.hpp`. Concatenating the code blocks
-in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/dbWjcaTzc)
+in order produces the complete header, which is also available on [Compiler Explorer](https://godbolt.org/z/c3EbnxKPv)
 together with the `main()` function from this introduction, ready to compile with GCC 16.2.
 
 <div class="dgv-def">For simplicity, our implementation has a deliberately limited scope.
@@ -174,41 +174,40 @@ those entities are permitted.
 </div>
 
 Having established the aggregate's structural requirements, we now validate its individual data members.
-This validation is organized into two components:
+This validation is organized into three components:
 
 * `parsable_quantity` is a concept that requires the type of a member to satisfy `mp_units::Quantity`, to
 be non-const, and to have a representation type `rep` satisfying `parsable_value`.
 
-* `assert_valid_members` is a `consteval` function template that uses a C++26 `template for` expansion statement[^7]
-to inspect the reflected members of the aggregate `T` in declaration order. For each member, it applies a `static_assert`
-requiring its type to satisfy `parsable_quantity`; if the requirement is not met, the diagnostic reports the member's
-identifier and type, along with the enclosing aggregate type. This provides more precise diagnostics than a failed
-constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. Since each member is
-checked independently, multiple invalid members can be diagnosed within a single instantiation of the function template.
-If all members are valid, the `static_assert`s have no effect and their messages are unevaluated operands.
+* `diagnose_members` is a `consteval` function template that uses a C++26 `template for` expansion statement[^7]
+to inspect the reflected data members of the aggregate `T` in declaration order. For each member whose type does not
+satisfy `parsable_quantity`, it appends a line to a diagnostic message with the member's identifier and type. The
+function returns that message, which is empty if all members are valid and otherwise names the enclosing aggregate type
+and lists every offending member in a single evaluation. The resulting diagnostic is more precise than a failed
+constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement.
+
+* `invalid_members_message` is a variable template that holds, for each aggregate type `T`, the diagnostic message
+produced by `diagnose_members<T>`, promoted to static storage with `std::define_static_string` and exposed as a
+`std::string_view`. Since the message is empty when all members of `T` are parsable quantities, `invalid_members_message<T>.empty()`
+can be used as the condition of an `if constexpr`, while the message itself can be passed as the text of a `static_assert`.
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
 </div>
 
-<div class="dgv-note">Consider the introductory example: if the type of <code>shot_data::v</code> were
-changed from <code>speed_type</code> to <code>double</code>, compilation would fail with a diagnostic that
-reports the identifier and type of the offending data member: <code>"static assertion failed: qcsv: data member
-'v' of type double in shot_data is not a parsable mp_units::quantity"</code>.
-<hr>
-The <code>assert_valid_members</code> function could be expressed more conveniently using <code>constexpr std::format</code>
-(proposal P3391 adopted into C++26), since none of the excluded formatting cases (namely, floating-point types, chrono types,
-or locale-dependent formatting) are involved. However, the GCC 16.2 compiler used in this article does not support this
-feature yet.
+<div class="dgv-note"> The <code>diagnose_members</code> function could be expressed more conveniently
+using <code>constexpr std::format</code> (proposal P3391 adopted into C++26), since none of the excluded
+formatting cases (namely, floating-point types, chrono types, or locale-dependent formatting) are involved.
+However, the GCC 16.2 compiler used in this article does not support this feature yet.
 </div>
 
-Having defined the compile-time requirements, we can now implement the `parse_row` function template to parse
-an individual CSV row into an aggregate `T`. The function first validates at
-compile time that all members of the aggregate are parsable physical quantities, and then splits the input row
-using the specified delimiter.
-A default-initialized instance of `T` is populated, in declaration order, using a C++26
-`template for` expansion statement. For each reflected data member, `template for` expands its body
-at compile time, generating the runtime code that parses the corresponding CSV field into that member:
+Having defined the compile-time requirements, we can now implement the `parse_row` function template, which
+parses an individual CSV row into an aggregate `T`. The function first checks whether `invalid_members_message<T>`
+is empty in an `if constexpr`. If it is not, a `static_assert` reports the message as a single diagnostic, and the
+parsing code is not instantiated. Otherwise, the function splits the input row using the specified delimiter and populates
+an instance of `T`, one data member at a time in declaration order, using a C++26 template for expansion statement. For each
+reflected data member, `template for` expands its body at compile time, generating the runtime code that parses the
+corresponding CSV field into that member:
 
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-9.html %}
@@ -223,6 +222,15 @@ discovering their types and identifiers at compile time. An alternative design c
 physical quantity types separately through a template parameter pack. Keeping them instead as
 named members of a single aggregate is particularly convenient: the type provides both the
 structure of a CSV row and meaningful names for the physical quantities it contains.
+<hr>
+Consider the introductory example: if the types of <code>shot_data::v</code> and <code>shot_data::r</code>
+were changed from <code>speed_type</code> and <code>range_type</code>, respectively, to <code>double</code>,
+compilation would fail with a single diagnostic that names the enclosing aggregate and lists every offending
+data member with its identifier and type:
+  
+<pre>static assertion failed: qcsv: in type 'shot_data', the following data members are not parsable mp_units quantities:
+  * data member 'v' of type double
+  * data member 'r' of type double</pre>
 </div>
 
 To make structured errors easier to present to users, we provide a set of `describe`
