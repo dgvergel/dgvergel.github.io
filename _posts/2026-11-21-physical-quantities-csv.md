@@ -228,7 +228,8 @@ were changed from <code>speed_type</code> and <code>range_type</code>, respectiv
 compilation would fail with a single diagnostic that names the enclosing aggregate and lists every offending
 data member with its identifier and type:
   
-<pre>static assertion failed: qcsv: in type 'shot_data', the following data members are not parsable mp_units quantities:
+<pre style="background-color: #FDFFFD;">static assertion failed: qcsv: in type 'shot_data', the following data members
+are not parsable mp_units quantities:
   * data member 'v' of type double
   * data member 'r' of type double</pre>
 </div>
