@@ -173,7 +173,7 @@ those entities are permitted.
      style="display: block; margin: 5px auto 0; max-width: 85%; height: auto;">
 </div>
 
-Having established the aggregate's structural requirements, we now validate its individual data members.
+Having established the aggregate's structural requirements, we now validate its individual non-static data members.
 This validation is organized into three components:
 
 * `parsable_quantity` is a concept that requires the type of a member to satisfy `mp_units::Quantity`, to
