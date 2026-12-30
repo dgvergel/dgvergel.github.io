@@ -185,7 +185,7 @@ satisfy `parsable_quantity`, it appends a line to a diagnostic message with the 
 function returns that message, which is empty if all members are valid and otherwise names the enclosing aggregate type
 and lists every offending member in a single evaluation. The resulting diagnostic is more precise than a failed
 constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. However,
-because the message is issued through `static_assert` rather than a concept, an invalid member type produces a hard
+since the message is issued through `static_assert` rather than a concept, an invalid member type produces a hard
 compiler error instead of a substitution failure. The design therefore trades SFINAE-friendliness for more informative
 diagnostics.
 
