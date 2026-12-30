@@ -191,17 +191,16 @@ produced by `diagnose_members<T>`, promoted to static storage with `std::define_
 can be used as the condition of an `if constexpr`, while the message itself can be passed as the text reported
 by a `static_assert`.
 
-<div class="dgv-note">The resulting diagnostic is more precise than a failed constraint on the whole aggregate,
-which would only report that <code>T</code> does not satisfy the requirement. However, since the message is issued
-through <code>static_assert</code> rather than a concept, an invalid member type produces a hard compiler error instead
-of a substitution failure. The design therefore trades SFINAE-friendliness for more informative diagnostics.
-</div>
-
 <div class="dgv-cb">
 {% include physical-quantities-csv/cb-8.html %}
 </div>
 
-<div class="dgv-note">The <code>diagnose_members</code> function could be expressed more conveniently
+<div class="dgv-note">The resulting diagnostic is more precise than a failed constraint on the whole aggregate,
+which would only report that <code>T</code> does not satisfy the requirement. However, since the message is issued
+through <code>static_assert</code> rather than a concept, an invalid member type produces a hard compiler error instead
+of a substitution failure. The design therefore trades SFINAE-friendliness for more informative diagnostics.
+<hr>
+The <code>diagnose_members</code> function could be expressed more conveniently
 using <code>constexpr std::format</code> (proposal P3391 adopted into C++26), since none of the excluded
 formatting cases (namely, floating-point types, chrono types, or locale-dependent formatting) are involved.
 However, the GCC 16.2 compiler used in this article does not support this feature yet.
