@@ -3,7 +3,7 @@ layout: post
 title: "Parsing Physical Quantities from CSV with C++26 Reflection and mp-units"
 author: Daniel Gómez Vergel
 date: 2026-11-21
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 categories: [C++26, csv, mp-units, physical-quantities, reflection]
 permalink: /2026/11/21/physical-quantities-csv/
 excerpt: >
@@ -184,7 +184,10 @@ to inspect the reflected data members of the aggregate `T` in declaration order.
 satisfy `parsable_quantity`, it appends a line to a diagnostic message with the member's identifier and type. The
 function returns that message, which is empty if all members are valid and otherwise names the enclosing aggregate type
 and lists every offending member in a single evaluation. The resulting diagnostic is more precise than a failed
-constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement.
+constraint on the whole aggregate, which would only report that `T` does not satisfy the requirement. However,
+because the message is issued through `static_assert` rather than a concept, an invalid member type produces a hard
+compiler error instead of a substitution failure. The design therefore trades SFINAE-friendliness for more informative
+diagnostics.
 
 * `invalid_members_message` is a variable template that holds, for each aggregate type `T`, the diagnostic message
 produced by `diagnose_members<T>`, promoted to static storage with `std::define_static_string` and exposed as a
