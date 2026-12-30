@@ -28,6 +28,6 @@
 }
 
 <span style="color: #569cd6;">template</span>&lt;<span style="color: #569cd6;">plain_aggregate</span> T&gt;
-<span style="color: #569cd6;">inline</span> <span style="color: #569cd6;">constexpr</span> <span style="color: #569cd6;">auto</span> invalid_members_message = std::string_view{
+<span style="color: #569cd6;">constexpr</span> <span style="color: #569cd6;">auto</span> invalid_members_message = std::string_view{
 &nbsp; &nbsp;std::define_static_string(diagnose_members&lt;T&gt;())
 };
